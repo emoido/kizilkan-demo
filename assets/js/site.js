@@ -41,13 +41,18 @@
 
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
+    // data-* attributes let each language page supply its own labels/default
+    // subject without branching this script on page language.
+    const defaultSubject = contactForm.dataset.defaultSubject || 'Anfrage über kizilkan.de';
+    const nameLabel = contactForm.dataset.nameLabel || 'Name';
+    const emailLabel = contactForm.dataset.emailLabel || 'E-Mail';
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('cf-name').value;
       const email = document.getElementById('cf-email').value;
-      const subject = document.getElementById('cf-subject').value || 'Anfrage über kizilkan.de';
+      const subject = document.getElementById('cf-subject').value || defaultSubject;
       const message = document.getElementById('cf-message').value;
-      const body = `Name: ${name}\nE-Mail: ${email}\n\n${message}`;
+      const body = `${nameLabel}: ${name}\n${emailLabel}: ${email}\n\n${message}`;
       window.location.href = `mailto:info@kizilkan.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
