@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted fonts: no request to Google at render time (avoids sending visitor
+   IPs to a third party — see DSGVO note in CONTENT-QUESTIONS.md). Archivo and
+   Source Sans 3 both fully cover German (ä ö ü ß) and Turkish (ş ı ğ) text used
+   on this site (partner names). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('../fonts/archivo-800-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('../fonts/archivo-800-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/sourcesans3-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/sourcesans3-400-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/sourcesans3-400italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/sourcesans3-400italic-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: 'Source Sans 3', system-ui, sans-serif; overflow-x: hidden; }
+  ::selection { background: #a8241f; color: #fff; }
+}
+
+@layer components {
+  /* Archivo, not a condensed road-sign face: a restrained corporate display cut.
+     Hyphenation is off everywhere: CSS auto-hyphenation was inserting a visible
+     "-" in the middle of German words (e.g. "JAH-REN", "STAHLROH-REN?"), which
+     reads as broken, not as intentional typography. Words still wrap normally
+     at spaces and at any real hyphen already in the text (e.g. "PV-Unterkon-
+     struktion" can break after its own "-"); long single compound words that
+     have no such break point (Doppelstabmattenzäune, Spiralgeschweißte, …) are
+     instead given a fluid clamp() size on their own heading (see each page),
+     small enough on narrow screens that they fit on one line without breaking
+     at all. overflow-wrap/word-break stay at their normal default so nothing
+     forces an arbitrary mid-word break either. */
+  .font-display { font-family: 'Archivo', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; hyphens: none; -webkit-hyphens: none; }
+  .focus-ring:focus-visible { outline: 3px solid #a8241f; outline-offset: 2px; }
+
+  /* scroll-reveal (assets/js/site.js toggles .is-visible via IntersectionObserver).
+     Content is never hidden with opacity: 0 — only nudged down slightly and
+     settled into place on scroll, so it is readable immediately even if JS is
+     slow, fails, or an image doesn't load. Scoped under html.js (set by
+     assets/js/js-flag.js, loaded synchronously in <head>) so nothing moves at
+     all without JS. */
+  .js .reveal { transform: translateY(16px); transition: transform 0.5s ease; }
+  .js .reveal.is-visible { transform: translateY(0); }
+
+  /* product spec tables (produkte/*.html) */
+  .spec-table td { padding: 0.65rem 0; }
+  .spec-table tr { border-bottom: 1px solid #eceef1; }
+  .spec-table tr:last-child { border-bottom: 0; }
+
+  /* legal prose (impressum.html, datenschutz.html) */
+  .legal ul { list-style: disc; padding-left: 1.3em; margin: 0.75em 0; }
+  .legal li { margin-bottom: 0.4em; }
+  .legal a { color: #a8241f; text-decoration: underline; }
+
+  /* contact form (kontakt.html) */
+  input, textarea { font-family: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

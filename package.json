@@ -1,0 +1,11 @@
+{
+  "name": "kizilkan-modern",
+  "private": true,
+  "description": "Build-only tooling for the static modern/ site: compiles a pinned, purged Tailwind CSS file. No server, no runtime dependency.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.3"
+  }
+}
