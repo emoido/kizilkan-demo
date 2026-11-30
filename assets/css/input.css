@@ -69,11 +69,19 @@
      at spaces and at any real hyphen already in the text (e.g. "PV-Unterkon-
      struktion" can break after its own "-"); long single compound words that
      have no such break point (Doppelstabmattenzäune, Spiralgeschweißte, …) are
-     instead given a fluid clamp() size on their own heading (see each page),
-     small enough on narrow screens that they fit on one line without breaking
-     at all. overflow-wrap/word-break stay at their normal default so nothing
-     forces an arbitrary mid-word break either. */
-  .font-display { font-family: 'Archivo', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; hyphens: none; -webkit-hyphens: none; }
+     given a fluid clamp() size on their own heading (see each page), small
+     enough on narrow (single-column) screens that they fit on one line without
+     breaking at all. That clamp() assumption breaks down on a two-column hero
+     (heading next to a photo, lg:col-span-6): the column there is only ~half
+     the container, so a long compound word can still be wider than the column
+     even at the clamp's capped desktop size, and with no fallback it overflows
+     straight through its own box and visually disappears under the photo next
+     to it. overflow-wrap: break-word is the fix — unlike the old
+     "overflow-wrap: anywhere" (removed together with hyphens: auto, see above),
+     it only breaks a word that truly cannot fit on its own line, so it changes
+     nothing for any heading that already fits and only engages as a last-resort
+     safety net for the rare oversized compound word. */
+  .font-display { font-family: 'Archivo', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; text-wrap: balance; }
   .focus-ring:focus-visible { outline: 3px solid #a8241f; outline-offset: 2px; }
 
   /* scroll-reveal (assets/js/site.js toggles .is-visible via IntersectionObserver).
